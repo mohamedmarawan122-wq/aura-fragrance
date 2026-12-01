@@ -117,7 +117,8 @@ S.environmentIntensity=1.0;
 /* lights */
 const key=new THREE.DirectionalLight(0xfff4e6,2.4);key.position.set(2.4,3.4,3.2);S.add(key);
 const fill=new THREE.DirectionalLight(0xdfe9ff,1.0);fill.position.set(-3,1.2,2);S.add(fill);
-const rim=new THREE.DirectionalLight(0xffd9c0,2.2);rim.position.set(-1.6,1.4,-3.2);S.add(rim);
+const rim=new THREE.DirectionalLight(0xffe2c6,3.4);rim.position.set(-1.6,1.4,-3.2);S.add(rim);
+const rim2=new THREE.DirectionalLight(0xfff0dd,2.6);rim2.position.set(2.2,1.8,-2.8);S.add(rim2);
 const ambient=new THREE.AmbientLight(0xffffff,.35);S.add(ambient);
 const noteLight=new THREE.PointLight(0xffd7a8,2.2,7,2);noteLight.position.set(0,-.2,1.6);S.add(noteLight);
 
@@ -158,19 +159,19 @@ const BW=1.16,BH=1.5,BD=.52,BR=.22;
 const bodyGeo=new THREE.ExtrudeGeometry(roundedRect(BW,BH,BR),{depth:BD,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:6,curveSegments:24});
 bodyGeo.center();
 const glass=new THREE.MeshPhysicalMaterial({
- color:0xeef4f6,metalness:0,roughness:.05,transmission:.92,thickness:.5,ior:1.55,
- attenuationColor:new THREE.Color(0xf2d6c4),attenuationDistance:2.2,specularIntensity:1,envMapIntensity:1.5,
+ color:0xfff4ea,metalness:0,roughness:.03,transmission:.94,thickness:.3,ior:1.54,
+ attenuationColor:new THREE.Color(0xffd9bd),attenuationDistance:3.4,specularIntensity:1,envMapIntensity:2.1,
  clearcoat:1,clearcoatRoughness:.02
 });
 const body=new THREE.Mesh(bodyGeo,glass);grp.add(body);
 /* liquid */
-const liqGeo=new THREE.ExtrudeGeometry(roundedRect(BW-.18,BH*.58,BR*.85),{depth:BD-.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4,curveSegments:20});
+const liqGeo=new THREE.ExtrudeGeometry(roundedRect(BW-.26,BH*.46,BR*.9),{depth:BD-.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4,curveSegments:20});
 liqGeo.center();
 const liquid=new THREE.MeshPhysicalMaterial({
- color:0xb96f33,metalness:0,roughness:.34,transmission:0,ior:1.42,envMapIntensity:.7,clearcoat:1,clearcoatRoughness:.15,
+ color:0xcf8b45,metalness:0,roughness:.26,transmission:0,ior:1.42,envMapIntensity:1.1,clearcoat:1,clearcoatRoughness:.08,
  attenuationColor:new THREE.Color(0x8a4d1e),attenuationDistance:.5,envMapIntensity:1.1
 });
-const liq=new THREE.Mesh(liqGeo,liquid);liq.position.y=-BH*.21;grp.add(liq);
+const liq=new THREE.Mesh(liqGeo,liquid);liq.position.y=-BH*.25;grp.add(liq);
 /* neck + collar */
 const metal=new THREE.MeshPhysicalMaterial({color:0xd8b26a,metalness:1,roughness:.28,envMapIntensity:1.4});
 const neck=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.16,32),metal);neck.position.y=BH/2+.07;grp.add(neck);
@@ -186,7 +187,7 @@ lx.font='300 30px Georgia';lx.fillStyle='#7c7466';lx.fillText('No. 1',256,200);
 lx.font='300 22px Georgia';lx.fillText('Eau de parfum',256,244);
 const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;
 const label=new THREE.Mesh(new THREE.PlaneGeometry(.6,.37),new THREE.MeshStandardMaterial({map:lt,roughness:1,metalness:0,envMapIntensity:0}));
-label.position.set(0,-.2,BD/2+.062);grp.add(label);
+label.position.set(0,.16,BD/2+.062);grp.add(label);
 
 /* mist */
 function softTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.4,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
