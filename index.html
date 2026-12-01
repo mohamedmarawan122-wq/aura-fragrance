@@ -1,66 +1,72 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AURA (concept fragrance)</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ec;--ink:#211d16;--dim:#7c7466;--a1:#d9b8c4;--a2:#b8ccd9;--a3:#cfd9b8}
+:root{--bg:#f6f3ec;--ink:#211d16;--dim:#7c7466;--line:rgba(33,29,22,.14)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow-x:hidden}
-nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:24px 40px;mix-blend-mode:normal}
 nav .logo{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.34em}
 nav button{background:none;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:10px;letter-spacing:.28em;padding:10px 20px;cursor:pointer;text-transform:uppercase;border-radius:99px;transition:.3s}
 nav button:hover{background:var(--ink);color:var(--bg)}
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden}
-#aura{position:absolute;inset:0;width:100%;height:100%}
-.word{position:relative;z-index:3;text-align:center}
-.word h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(90px,20vw,340px);letter-spacing:.14em;line-height:1;margin-left:.14em}
-.word p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2.2vw,26px);color:var(--dim);margin-top:6px}
-.hint{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);z-index:3}
-section{padding:120px 6vw;max-width:1150px;margin:0 auto}
+.hero{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
+#aura{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.word{position:absolute;left:0;right:0;top:79%;z-index:2;text-align:center;pointer-events:none}
+.word p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2vw,24px);color:var(--dim);letter-spacing:.02em}
+.hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);z-index:3}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(180deg,rgba(246,243,236,0),var(--bg));z-index:2;pointer-events:none}
+section{padding:110px 6vw;max-width:1150px;margin:0 auto;position:relative;z-index:3}
 .cntr{text-align:center}
-h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.05;margin-bottom:16px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.05;margin-bottom:14px}
 h2 em{font-style:italic;color:var(--dim)}
-.sub{color:var(--dim);font-size:13.5px;max-width:480px;line-height:1.8;margin:0 auto}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-block:1px solid #211d1622}
-.note{ padding:44px 20px;cursor:pointer;transition:background .4s;border-right:1px solid #211d1622}
-.note:last-child{border-right:0}
-.note:hover{background:#211d1608}
-.note.on{background:#211d16;color:var(--bg)}
-.note.on .nt{color:var(--bg);opacity:.6}
-.note .nn{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
-.note h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(20px,2.6vw,32px);margin:12px 0 8px}
-.note .nt{font-size:12px;color:var(--dim);line-height:1.7}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.panel{border:1px solid #211d1622;padding:40px 36px;background:#fbf9f4}
-.panel h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px}
-.panel .dnote{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.8;margin:10px 0 18px}
-.panel label{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
-.panel input{width:100%;background:var(--bg);border:1px solid #211d1633;color:var(--ink);font:inherit;font-size:13.5px;padding:12px 14px;outline:none}
-.panel input:focus{border-color:var(--ink)}
-.panel .go{width:100%;margin-top:24px;background:var(--ink);color:var(--bg);border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:15px;cursor:pointer}
-.done{text-align:center;padding:12px 0}
-.done .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px}
-.done p{color:var(--dim);font-size:12.5px;margin-top:12px;line-height:1.7}
-footer{border-top:1px solid #211d1622;padding:36px 6vw;display:flex;justify-content:space-between;color:var(--dim);font-size:10px;letter-spacing:.26em;text-transform:uppercase;flex-wrap:wrap;gap:10px}
-@media(max-width:820px){.notes{grid-template-columns:1fr}.note{border-right:0;border-bottom:1px solid #211d1622}.split{grid-template-columns:1fr}
-nav{background:#f6f3ecdd;backdrop-filter:blur(10px);padding:14px 20px}
-section{scroll-margin-top:64px}}
+.sub{font-size:13px;line-height:1.9;color:var(--dim);max-width:52ch;margin:0 auto}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;text-align:left}
+.note{border:1px solid var(--line);padding:26px 24px 30px;cursor:pointer;transition:background .5s,border-color .5s,transform .5s;background:rgba(255,255,255,.25)}
+.note:hover{background:rgba(255,255,255,.75);border-color:rgba(33,29,22,.3);transform:translateY(-3px)}
+.note.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note .nn{font-size:9px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:16px}
+.note h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27px;margin-bottom:10px}
+.note .nt{font-size:12px;line-height:1.85;opacity:.72}
+.note .bar{height:2px;margin-top:22px;background:currentColor;opacity:.25;transform:scaleX(.25);transform-origin:left;transition:transform .6s}
+.note.on .bar{transform:none;opacity:.9}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;border-top:1px solid var(--line);margin-top:60px}
+.panel{border:1px solid var(--line);padding:34px 32px 38px;background:rgba(255,255,255,.4)}
+.panel h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px;margin-bottom:6px}
+.dnote{font-size:10px;line-height:1.8;letter-spacing:.04em;color:var(--dim);border-left:2px solid #b8ccd9;padding-left:10px;margin:10px 0 22px}
+label{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;font:inherit;font-size:15px;color:var(--ink);outline:0}
+input:focus{border-color:var(--ink)}
+.go{width:100%;margin-top:26px;background:var(--ink);color:var(--bg);border:0;padding:17px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.go:hover{opacity:.85}
+.done{display:none;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.5}
+.done.on{display:block}
+footer{display:flex;justify-content:space-between;padding:44px 6vw;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line)}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.on{opacity:1;transform:none}
+@media(max-width:820px){
+ nav{padding:18px 20px}nav .logo{font-size:19px;letter-spacing:.3em}nav button{padding:9px 14px;font-size:9px}
+ section{padding:70px 20px}
+ .notes{grid-template-columns:1fr;gap:10px;margin-top:32px}
+ .split{grid-template-columns:1fr;gap:30px;margin-top:30px}
+ footer{flex-direction:column;gap:10px;padding:30px 20px}
+}
 </style></head><body>
 <nav><div class="logo">AURA</div><button onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve (demo)</button></nav>
 <header class="hero">
 <canvas id="aura"></canvas>
-<div class="word"><h1>AURA</h1><p>Modern grace, naturally composed.</p></div>
+<div class="word"><p>Modern grace, naturally composed.</p></div>
 <div class="hint">Move to stir the aura</div>
 </header>
-<section class="cntr">
+<section class="cntr rev">
 <h2>Three notes,<br><em>one atmosphere.</em></h2>
-<p class="sub">A concept fragrance page built as a design study. Choose a note - the aura behind the wordmark answers. Nothing here is a real product.</p>
+<p class="sub">A concept fragrance page built as a design study. Choose a note and the flacon answers: the light, the liquid and the mist change with it. Nothing here is a real product.</p>
 <div class="notes">
-<div class="note" data-mix="0"><div class="nn">Top</div><h3>Bergamot haze</h3><div class="nt">A pale citrus opening. Illustrative note, invented for the demo.</div></div>
-<div class="note" data-mix="1"><div class="nn">Heart</div><h3>Iris veil</h3><div class="nt">A cool floral middle. Illustrative note, invented for the demo.</div></div>
-<div class="note" data-mix="2"><div class="nn">Base</div><h3>Amber moss</h3><div class="nt">A warm green finish. Illustrative note, invented for the demo.</div></div>
+<div class="note on" data-mix="0"><div class="nn">Top</div><h3>Bergamot haze</h3><div class="nt">A pale citrus opening. Illustrative note, invented for the demo.</div><div class="bar"></div></div>
+<div class="note" data-mix="1"><div class="nn">Heart</div><h3>Iris veil</h3><div class="nt">A cool floral middle. Illustrative note, invented for the demo.</div><div class="bar"></div></div>
+<div class="note" data-mix="2"><div class="nn">Base</div><h3>Amber moss</h3><div class="nt">A warm green finish. Illustrative note, invented for the demo.</div><div class="bar"></div></div>
 </div>
 </section>
-<section class="split" id="reserve">
+<section class="split rev" id="reserve">
 <div>
 <h2>Reserve<br><em>No. 1.</em></h2>
 <p class="sub" style="margin:0">A working reservation interaction, simulated end to end. Use made-up details: nothing is saved, sent or charged.</p>
@@ -73,38 +79,185 @@ section{scroll-margin-top:64px}}
 <label>Email</label><input autocomplete="off" placeholder="made-up@example.com">
 <button class="go" type="submit">Reserve (demo)</button>
 </form>
+<div class="done" id="done">Reserved, in theory.<br><span style="font-family:Inter,sans-serif;font-size:12px;color:var(--dim);line-height:1.8">This was a simulation. Nothing was stored or sent, and no product exists.</span></div>
 </div>
 </section>
 <footer><span>AURA - concept fragrance</span><span>Design study / demo</span><span>No real product</span></footer>
 <script>
-/* aura blobs */
-const cv=document.getElementById('aura'),cx=cv.getContext('2d');
-let W,H;function siz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}siz();addEventListener('resize',siz);
-const MIXES=[['#d9b8c4','#e8d5a8','#c4d9c9'],['#b8ccd9','#d9c4e0','#c9d9b8'],['#cfd9b8','#e0cfa8','#bcd0d9']];
-let cur=MIXES[0].map(h=>h),tgt=MIXES[0].map(h=>h);
-const blobs=Array.from({length:5},(_,i)=>({a:Math.random()*7,r:.16+Math.random()*.12,sp:.00016+Math.random()*.00022,ci:i%3,off:Math.random()*7}));
-let mx=.5,my=.5;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-function lerpC(a,b,t){const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));
-return'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(',')+')'}
-(function loop(t){
-cur=cur.map((c,i)=>lerpC(c,tgt[i],.03));
-cx.clearRect(0,0,W,H);
-cx.fillStyle='#f6f3ec';cx.fillRect(0,0,W,H);
-for(const b of blobs){
-b.a+=b.sp*(16+Math.sin(t/3000+b.off)*4);
-const cxp=W*.5+Math.cos(b.a+b.off)*W*.24+(mx-.5)*60*(b.ci+1);
-const cyp=H*.52+Math.sin(b.a*1.3+b.off)*H*.2+(my-.5)*46*(b.ci+1);
-const r=Math.min(W,H)*b.r*2.1;
-const g=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,r);
-g.addColorStop(0,cur[b.ci]+'');g.addColorStop(1,'rgba(246,243,236,0)');
-cx.globalAlpha=.85;cx.fillStyle=g;cx.beginPath();cx.arc(cxp,cyp,r,0,7);cx.fill();}
-cx.globalAlpha=1;requestAnimationFrame(loop)})(0);
-/* note picker recolours the aura */
-document.querySelectorAll('.note').forEach(n=>n.onclick=()=>{
-document.querySelectorAll('.note').forEach(x=>x.classList.remove('on'));n.classList.add('on');
-tgt=MIXES[+n.dataset.mix];
-document.querySelector('.hero').scrollIntoView({behavior:'smooth'});});
-/* reserve */
-document.getElementById('form').onsubmit=e=>{e.preventDefault();
-document.getElementById('panel').innerHTML=`<div class="done"><div class="big">Noted, beautifully.</div><p>This was a demo reservation for a concept fragrance. Nothing was saved, sent or charged.</p></div>`};
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();form.style.display='none';document.getElementById('done').classList.add('on')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+window.__notes=document.querySelectorAll('.note');
+window.__t={note:k=>window.__notes[k].click(),reserve:()=>document.getElementById('reserve').scrollIntoView()};
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const cv=document.getElementById('aura');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+let PR=Math.min(devicePixelRatio,2);R.setPixelRatio(PR);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(33,1,.1,60);
+function rs(){const w=cv.clientWidth||1,h=cv.clientHeight||1;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+const mob=()=>innerWidth<820;
+
+/* soft studio environment, tinted warm cream */
+const pm=new THREE.PMREMGenerator(R);pm.compileEquirectangularShader();
+const envScene=new RoomEnvironment();
+const envTex=pm.fromScene(envScene,.04).texture;
+S.environment=envTex;
+S.environmentIntensity=1.0;
+
+/* lights */
+const key=new THREE.DirectionalLight(0xfff4e6,2.4);key.position.set(2.4,3.4,3.2);S.add(key);
+const fill=new THREE.DirectionalLight(0xdfe9ff,1.0);fill.position.set(-3,1.2,2);S.add(fill);
+const rim=new THREE.DirectionalLight(0xffd9c0,2.2);rim.position.set(-1.6,1.4,-3.2);S.add(rim);
+const ambient=new THREE.AmbientLight(0xffffff,.35);S.add(ambient);
+const noteLight=new THREE.PointLight(0xffd7a8,2.2,7,2);noteLight.position.set(0,-.2,1.6);S.add(noteLight);
+
+/* in-scene wordmark so the glass refracts it */
+const wc=document.createElement('canvas');wc.width=2048;wc.height=512;const wx=wc.getContext('2d');
+let wordTex=null;
+const wMat=new THREE.MeshBasicMaterial({toneMapped:false});
+const wordPlane=new THREE.Mesh(new THREE.PlaneGeometry(9.2,2.3),wMat);
+wordPlane.position.set(0,.58,-1.7);S.add(wordPlane);
+function drawWord(){
+ wx.fillStyle='#f6f3ec';wx.fillRect(0,0,2048,512);
+ wx.fillStyle='#211d16';wx.textAlign='center';wx.textBaseline='middle';
+ wx.font='300 360px "Cormorant Garamond", Georgia, serif';
+ try{wx.letterSpacing='62px'}catch(e){}
+ wx.fillText('AURA',1024+31,272);
+ if(wordTex)wordTex.needsUpdate=true;
+}
+function applyWord(){
+ drawWord();
+ if(!wordTex){wordTex=new THREE.CanvasTexture(wc);wordTex.colorSpace=THREE.SRGBColorSpace;wMat.map=wordTex}
+ wMat.needsUpdate=true;
+}
+applyWord();
+if(document.fonts&&document.fonts.load){document.fonts.load('300 300px "Cormorant Garamond"').then(applyWord).catch(applyWord)}
+
+/* ---------- flacon ---------- */
+const grp=new THREE.Group();S.add(grp);
+function roundedRect(w,h,r){
+ const s=new THREE.Shape();
+ s.moveTo(-w/2+r,-h/2);
+ s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);
+ s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);
+ s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);
+ s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+ return s;
+}
+const BW=1.16,BH=1.5,BD=.52,BR=.22;
+const bodyGeo=new THREE.ExtrudeGeometry(roundedRect(BW,BH,BR),{depth:BD,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:6,curveSegments:24});
+bodyGeo.center();
+const glass=new THREE.MeshPhysicalMaterial({
+ color:0xeef4f6,metalness:0,roughness:.05,transmission:.92,thickness:.5,ior:1.55,
+ attenuationColor:new THREE.Color(0xf2d6c4),attenuationDistance:2.2,specularIntensity:1,envMapIntensity:1.5,
+ clearcoat:1,clearcoatRoughness:.02
+});
+const body=new THREE.Mesh(bodyGeo,glass);grp.add(body);
+/* liquid */
+const liqGeo=new THREE.ExtrudeGeometry(roundedRect(BW-.18,BH*.58,BR*.85),{depth:BD-.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4,curveSegments:20});
+liqGeo.center();
+const liquid=new THREE.MeshPhysicalMaterial({
+ color:0xb96f33,metalness:0,roughness:.34,transmission:0,ior:1.42,envMapIntensity:.7,clearcoat:1,clearcoatRoughness:.15,
+ attenuationColor:new THREE.Color(0x8a4d1e),attenuationDistance:.5,envMapIntensity:1.1
+});
+const liq=new THREE.Mesh(liqGeo,liquid);liq.position.y=-BH*.21;grp.add(liq);
+/* neck + collar */
+const metal=new THREE.MeshPhysicalMaterial({color:0xd8b26a,metalness:1,roughness:.28,envMapIntensity:1.4});
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.16,32),metal);neck.position.y=BH/2+.07;grp.add(neck);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.42,40),metal);cap.position.y=BH/2+.35;grp.add(cap);
+const capTop=new THREE.Mesh(new THREE.CylinderGeometry(.205,.235,.06,40),metal);capTop.position.y=BH/2+.58;grp.add(capTop);
+/* label */
+const lc=document.createElement('canvas');lc.width=512;lc.height=320;const lx=lc.getContext('2d');
+lx.fillStyle='#f6f3ec';lx.fillRect(0,0,512,320);
+lx.strokeStyle='#c9a86a';lx.lineWidth=3;lx.strokeRect(24,24,464,272);
+lx.fillStyle='#211d16';lx.textAlign='center';
+lx.font='300 74px Georgia';lx.fillText('AURA',256,150);
+lx.font='300 30px Georgia';lx.fillStyle='#7c7466';lx.fillText('No. 1',256,200);
+lx.font='300 22px Georgia';lx.fillText('Eau de parfum',256,244);
+const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;
+const label=new THREE.Mesh(new THREE.PlaneGeometry(.6,.37),new THREE.MeshStandardMaterial({map:lt,roughness:1,metalness:0,envMapIntensity:0}));
+label.position.set(0,-.2,BD/2+.062);grp.add(label);
+
+/* mist */
+function softTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.4,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+const st=softTex();
+const PN=mob()?90:180,mp=new Float32Array(PN*3),ms=new Float32Array(PN),mph=new Float32Array(PN),mrad=new Float32Array(PN);
+for(let i=0;i<PN;i++){mrad[i]=.55+Math.random()*.9;mph[i]=Math.random()*6.28;ms[i]=.05+Math.random()*.09;
+ mp[i*3]=Math.cos(mph[i])*mrad[i];mp[i*3+1]=(Math.random()-.5)*1.9;mp[i*3+2]=Math.sin(mph[i])*mrad[i]*.5}
+const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(mp,3));
+const mistMat=new THREE.PointsMaterial({map:st,color:0xe7c9a6,size:.15,transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+const mist=new THREE.Points(mg,mistMat);grp.add(mist);
+/* halo */
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:st,color:0xffe0c2,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));
+halo.scale.set(4.4,4.4,1);halo.position.set(0,-.1,-.9);S.add(halo);
+/* ground shadow */
+const sc=document.createElement('canvas');sc.width=sc.height=256;const sx=sc.getContext('2d');
+const sg=sx.createRadialGradient(128,128,6,128,128,128);sg.addColorStop(0,'rgba(90,70,50,.5)');sg.addColorStop(1,'rgba(90,70,50,0)');
+sx.fillStyle=sg;sx.fillRect(0,0,256,256);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,opacity:.55}));
+shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.02;S.add(shadow);
+
+/* note palettes */
+const MIX=[
+ {liq:0xe8b98a,att:0xc98a52,light:0xffd7a8,mist:0xe7c9a6},
+ {liq:0xcfd6ea,att:0x9fb0d8,light:0xdce6ff,mist:0xcdd8f0},
+ {liq:0xb9c9a4,att:0x7d9464,light:0xe6f0d2,mist:0xc7d8b4}
+];
+let mix=0,tgt=0;
+window.__notes.forEach((n,k)=>n.addEventListener('click',()=>{window.__notes.forEach(m=>m.classList.remove('on'));n.classList.add('on');tgt=k}));
+
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+let scrollY=0;addEventListener('scroll',()=>{scrollY=scrollY*.8+scrollY*0+window.scrollY*.2});
+
+const cA=new THREE.Color(),cB=new THREE.Color();
+let t0=performance.now(),frames=0;
+function f(now){
+ requestAnimationFrame(f);
+ const t=(now-t0)/1000;
+ mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+ /* palette lerp */
+ if(mix!==tgt){mix+=(tgt-mix)*.05;if(Math.abs(tgt-mix)<.01)mix=tgt}
+ const a=MIX[Math.floor(mix)],b=MIX[Math.min(2,Math.ceil(mix))],f2=mix-Math.floor(mix);
+ cA.setHex(a.liq);cB.setHex(b.liq);liquid.color.copy(cA).lerp(cB,f2);
+ cA.setHex(a.att);cB.setHex(b.att);liquid.attenuationColor.copy(cA).lerp(cB,f2);
+ cA.setHex(a.light);cB.setHex(b.light);noteLight.color.copy(cA).lerp(cB,f2);
+ cA.setHex(a.mist);cB.setHex(b.mist);mistMat.color.copy(cA).lerp(cB,f2);
+ /* motion */
+ grp.rotation.y=Math.sin(t*.35)*.18+mx*.5;
+ grp.rotation.x=my*.14+Math.sin(t*.5)*.02;
+ grp.position.y=-.06+Math.sin(t*.7)*.05;
+ const sc1=1+Math.min(.18,window.scrollY/4000);
+ grp.scale.setScalar(sc1);
+ /* mist drift */
+ const pa=mg.attributes.position.array;
+ for(let i=0;i<PN;i++){
+  const ang=t*.22+mph[i];
+  pa[i*3]=Math.cos(ang)*mrad[i];
+  pa[i*3+1]+=Math.sin(t*.6+mph[i])*.0016-.0004;
+  pa[i*3+2]=Math.sin(ang)*mrad[i]*.5;
+  if(pa[i*3+1]>1.3)pa[i*3+1]=-1.3;
+ }
+ mg.attributes.position.needsUpdate=true;
+ mistMat.opacity=.32+.07*Math.sin(t*.9);
+ /* camera */
+ const dist=mob()?8.2:6.7;
+ C.position.set(mx*.45,.05-my*.35,dist-sc1*.5);
+ C.lookAt(0,0,0);
+ R.render(S,C);
+ frames++;const el=now-t0;
+ if(el>2500&&frames/el*1000<22&&PR>.8){PR=Math.max(.75,PR-.25);R.setPixelRatio(PR);frames=0;t0=now}
+}
+requestAnimationFrame(f);
+window.__demo={note:k=>{window.__notes[k].click()}};
 </script></body></html>
