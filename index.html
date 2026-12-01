@@ -92,10 +92,10 @@ for(const b of blobs){
 b.a+=b.sp*(16+Math.sin(t/3000+b.off)*4);
 const cxp=W*.5+Math.cos(b.a+b.off)*W*.24+(mx-.5)*60*(b.ci+1);
 const cyp=H*.52+Math.sin(b.a*1.3+b.off)*H*.2+(my-.5)*46*(b.ci+1);
-const r=Math.min(W,H)*b.r*1.35;
+const r=Math.min(W,H)*b.r*2.1;
 const g=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,r);
 g.addColorStop(0,cur[b.ci]+'');g.addColorStop(1,'rgba(246,243,236,0)');
-cx.globalAlpha=.5;cx.fillStyle=g;cx.beginPath();cx.arc(cxp,cyp,r,0,7);cx.fill();}
+cx.globalAlpha=.85;cx.fillStyle=g;cx.beginPath();cx.arc(cxp,cyp,r,0,7);cx.fill();}
 cx.globalAlpha=1;requestAnimationFrame(loop)})(0);
 /* note picker recolours the aura */
 document.querySelectorAll('.note').forEach(n=>n.onclick=()=>{
