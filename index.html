@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURA (concept fragrance)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--ink:#211d16;--dim:#7c7466;--a1:#d9b8c4;--a2:#b8ccd9;--a3:#cfd9b8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow-x:hidden}
+nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:24px 40px}
+nav .logo{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.34em}
+nav button{background:none;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:10px;letter-spacing:.28em;padding:10px 20px;cursor:pointer;text-transform:uppercase;border-radius:99px;transition:.3s}
+nav button:hover{background:var(--ink);color:var(--bg)}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+#aura{position:absolute;inset:0;width:100%;height:100%}
+.word{position:relative;z-index:3;text-align:center}
+.word h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(90px,20vw,340px);letter-spacing:.14em;line-height:1;margin-left:.14em}
+.word p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2.2vw,26px);color:var(--dim);margin-top:6px}
+.hint{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);z-index:3}
+section{padding:120px 6vw;max-width:1150px;margin:0 auto}
+.cntr{text-align:center}
+h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.05;margin-bottom:16px}
+h2 em{font-style:italic;color:var(--dim)}
+.sub{color:var(--dim);font-size:13.5px;max-width:480px;line-height:1.8;margin:0 auto}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-block:1px solid #211d1622}
+.note{ padding:44px 20px;cursor:pointer;transition:background .4s;border-right:1px solid #211d1622}
+.note:last-child{border-right:0}
+.note:hover{background:#211d1608}
+.note.on{background:#211d16;color:var(--bg)}
+.note.on .nt{color:var(--bg);opacity:.6}
+.note .nn{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
+.note h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(20px,2.6vw,32px);margin:12px 0 8px}
+.note .nt{font-size:12px;color:var(--dim);line-height:1.7}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.panel{border:1px solid #211d1622;padding:40px 36px;background:#fbf9f4}
+.panel h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px}
+.panel .dnote{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.8;margin:10px 0 18px}
+.panel label{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
+.panel input{width:100%;background:var(--bg);border:1px solid #211d1633;color:var(--ink);font:inherit;font-size:13.5px;padding:12px 14px;outline:none}
+.panel input:focus{border-color:var(--ink)}
+.panel .go{width:100%;margin-top:24px;background:var(--ink);color:var(--bg);border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:15px;cursor:pointer}
+.done{text-align:center;padding:12px 0}
+.done .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px}
+.done p{color:var(--dim);font-size:12.5px;margin-top:12px;line-height:1.7}
+footer{border-top:1px solid #211d1622;padding:36px 6vw;display:flex;justify-content:space-between;color:var(--dim);font-size:10px;letter-spacing:.26em;text-transform:uppercase;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.notes{grid-template-columns:1fr}.note{border-right:0;border-bottom:1px solid #211d1622}.split{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="logo">AURA</div><button onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve (demo)</button></nav>
+<header class="hero">
+<canvas id="aura"></canvas>
+<div class="word"><h1>AURA</h1><p>A fusion of modern elegance and natural beauty.</p></div>
+<div class="hint">Move to stir the aura</div>
+</header>
+<section class="cntr">
+<h2>Three notes,<br><em>one atmosphere.</em></h2>
+<p class="sub">A concept fragrance page built as a design study. Choose a note - the aura behind the wordmark answers. Nothing here is a real product.</p>
+<div class="notes">
+<div class="note" data-mix="0"><div class="nn">Top</div><h3>Bergamot haze</h3><div class="nt">A pale citrus opening. Illustrative note, invented for the demo.</div></div>
+<div class="note" data-mix="1"><div class="nn">Heart</div><h3>Iris veil</h3><div class="nt">A cool floral middle. Illustrative note, invented for the demo.</div></div>
+<div class="note" data-mix="2"><div class="nn">Base</div><h3>Amber moss</h3><div class="nt">A warm green finish. Illustrative note, invented for the demo.</div></div>
+</div>
+</section>
+<section class="split" id="reserve">
+<div>
+<h2>Reserve<br><em>No. 1.</em></h2>
+<p class="sub" style="margin:0">A working reservation interaction, simulated end to end. Use made-up details: nothing is saved, sent or charged.</p>
+</div>
+<div class="panel" id="panel">
+<h3>AURA No. 1</h3>
+<div class="dnote">Demo reservation. Made-up details only - nothing is saved or sent.</div>
+<form id="form">
+<label>Name</label><input autocomplete="off" placeholder="Made-up name">
+<label>Email</label><input autocomplete="off" placeholder="made-up@example.com">
+<button class="go" type="submit">Reserve (demo)</button>
+</form>
+</div>
+</section>
+<footer><span>AURA - concept fragrance</span><span>Design study / demo</span><span>No real product</span></footer>
+<script>
+/* aura blobs */
+const cv=document.getElementById('aura'),cx=cv.getContext('2d');
+let W,H;function siz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}siz();addEventListener('resize',siz);
+const MIXES=[['#d9b8c4','#e8d5a8','#c4d9c9'],['#b8ccd9','#d9c4e0','#c9d9b8'],['#cfd9b8','#e0cfa8','#bcd0d9']];
+let cur=MIXES[0].map(h=>h),tgt=MIXES[0].map(h=>h);
+const blobs=Array.from({length:5},(_,i)=>({a:Math.random()*7,r:.16+Math.random()*.12,sp:.00016+Math.random()*.00022,ci:i%3,off:Math.random()*7}));
+let mx=.5,my=.5;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+function lerpC(a,b,t){const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));
+return'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(',')+')'}
+(function loop(t){
+cur=cur.map((c,i)=>lerpC(c,tgt[i],.03));
+cx.clearRect(0,0,W,H);
+cx.fillStyle='#f6f3ec';cx.fillRect(0,0,W,H);
+for(const b of blobs){
+b.a+=b.sp*(16+Math.sin(t/3000+b.off)*4);
+const cxp=W*.5+Math.cos(b.a+b.off)*W*.24+(mx-.5)*60*(b.ci+1);
+const cyp=H*.52+Math.sin(b.a*1.3+b.off)*H*.2+(my-.5)*46*(b.ci+1);
+const r=Math.min(W,H)*b.r*1.35;
+const g=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,r);
+g.addColorStop(0,cur[b.ci]+'');g.addColorStop(1,'rgba(246,243,236,0)');
+cx.globalAlpha=.5;cx.fillStyle=g;cx.beginPath();cx.arc(cxp,cyp,r,0,7);cx.fill();}
+cx.globalAlpha=1;requestAnimationFrame(loop)})(0);
+/* note picker recolours the aura */
+document.querySelectorAll('.note').forEach(n=>n.onclick=()=>{
+document.querySelectorAll('.note').forEach(x=>x.classList.remove('on'));n.classList.add('on');
+tgt=MIXES[+n.dataset.mix];
+document.querySelector('.hero').scrollIntoView({behavior:'smooth'});});
+/* reserve */
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+document.getElementById('panel').innerHTML=`<div class="done"><div class="big">Noted, beautifully.</div><p>This was a demo reservation for a concept fragrance. Nothing was saved, sent or charged.</p></div>`};
+</script></body></html>
